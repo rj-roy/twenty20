@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "20·20·20 — Eye Break Timer",
+  "short_name": "20·20·20",
+  "version": "1.0.0",
+  "description": "Every 20 minutes, look 20 feet away for 20 seconds. A calm eye-strain break timer with notifications and sound.",
+  "minimum_chrome_version": "116",
+  "permissions": ["alarms", "storage", "notifications", "offscreen"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "20·20·20 — Eye break timer",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "toggle-timer": {
+      "suggested_key": { "default": "Alt+Shift+E" },
+      "description": "Start or pause the 20·20·20 timer"
+    },
+    "skip-phase": {
+      "suggested_key": { "default": "Alt+Shift+X" },
+      "description": "Skip to the next phase"
+    }
+  }
+}

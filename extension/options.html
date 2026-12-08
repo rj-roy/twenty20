@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-phase="focus">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>20·20·20 — Options</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="page-head">
+      <img src="icons/icon-128.png" alt="" width="44" height="44" />
+      <div>
+        <h1>20·20·20</h1>
+        <p>Eye break timer — options</p>
+      </div>
+      <span class="saved" id="savedState" aria-live="polite">Saved</span>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Durations</h2>
+        <label class="field">
+          <span class="field-label">Focus length <output id="focusOut">20 min</output></span>
+          <input type="range" id="focusMin" min="1" max="90" step="1" value="20" />
+        </label>
+        <label class="field">
+          <span class="field-label">Break length <output id="breakOut">20 sec</output></span>
+          <input type="range" id="breakSec" min="5" max="120" step="5" value="20" />
+        </label>
+        <p class="note">The classic rule is 20 minutes of screen work, then 20 seconds looking 20 feet away.</p>
+      </section>
+
+      <section class="card">
+        <h2>Alert me with</h2>
+        <div class="segmented" role="radiogroup" aria-label="Alert style">
+          <label><input type="radio" name="alertMode" value="both" /><span>Notify + sound</span></label>
+          <label><input type="radio" name="alertMode" value="notify" /><span>Notify only</span></label>
+          <label><input type="radio" name="alertMode" value="sound" /><span>Sound only</span></label>
+          <label><input type="radio" name="alertMode" value="none" /><span>Silent</span></label>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Sound</span>
+          <select id="soundKind">
+            <option value="chime">Chime — soft two-tone</option>
+            <option value="bell">Bell — single warm strike</option>
+            <option value="beep">Beep — three short pulses</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Volume <output id="volumeOut">70%</output></span>
+          <input type="range" id="volume" min="0" max="100" step="5" value="70" />
+        </label>
+
+        <button class="btn btn-small" id="testBtn" type="button">Test alert</button>
+      </section>
+
+      <section class="card">
+        <h2>Behaviour</h2>
+        <label class="switch">
+          <span class="switch-text">
+            <strong>Auto-start next focus</strong>
+            <small>Begin the next 20-minute round automatically after each break.</small>
+          </span>
+          <input type="checkbox" id="autoStart" />
+          <span class="switch-ui" aria-hidden="true"></span>
+        </label>
+        <p class="note">When off, the break still runs; press Start when you’re ready to return to focus.</p>
+      </section>
+
+      <section class="card">
+        <h2>Today</h2>
+        <p class="big-stat"><span id="roundsToday">0</span> rounds completed</p>
+        <button class="btn btn-small btn-ghost" id="resetStatsBtn" type="button">Reset today’s rounds</button>
+      </section>
+
+      <section class="card card--wide">
+        <h2>Keyboard shortcuts</h2>
+        <ul class="shortcuts" id="shortcuts">
+          <li><span>Start / pause</span><kbd>Alt</kbd><kbd>Shift</kbd><kbd>E</kbd></li>
+          <li><span>Skip phase</span><kbd>Alt</kbd><kbd>Shift</kbd><kbd>X</kbd></li>
+        </ul>
+        <p class="note">Change shortcuts at <code>chrome://extensions/shortcuts</code>.</p>
+      </section>
+
+      <section class="card card--wide">
+        <h2>How it works</h2>
+        <p class="note note--roomy">
+          The countdown runs in a hidden extension page, so it stays accurate while the
+          service worker sleeps. An alarm at every deadline restores the timer if the browser
+          restarts. Notifications are delivered by Chrome; clicks open a small timer window.
+        </p>
+        <p class="version">20·20·20 · v1.0 · settings stored on this device</p>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

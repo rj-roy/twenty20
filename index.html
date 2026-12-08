@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-phase="focus">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>20·20·20 — Eye Break Timer</title>
+  <meta name="description" content="A calm 20-20-20 eye-strain timer: every 20 minutes, look 20 feet away for 20 seconds." />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="20·20·20" />
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to timer</a>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-mark" src="icons/icon-192.png" alt="" width="36" height="36" />
+        <div class="brand-text">
+          <strong>20·20·20</strong>
+          <span>Eye break timer</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="installBtn" type="button" hidden>
+          <span class="icon" aria-hidden="true">⬇</span>
+          <span class="label">Install</span>
+        </button>
+        <button class="icon-btn" id="settingsBtn" type="button" aria-haspopup="dialog" aria-controls="settingsDialog">
+          <span class="icon" aria-hidden="true">⚙</span>
+          <span class="label">Settings</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage" id="main">
+      <section class="timer" aria-label="Timer">
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 320 320" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringGradient" x1="0" y1="0" x2="1" y2="1">
+                <stop class="grad-start" offset="0%" />
+                <stop class="grad-end" offset="100%" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="160" cy="160" r="140" />
+            <circle class="ring-progress" id="ringProgress" cx="160" cy="160" r="140" transform="rotate(-90 160 160)" />
+          </svg>
+
+          <div class="ring-center">
+            <p class="phase" id="phaseLabel">Focus</p>
+            <p class="time" id="timeLabel" aria-live="off">20:00</p>
+            <p class="hint" id="hintLabel">Screens up. Eyes relaxed.</p>
+          </div>
+        </div>
+
+        <div class="tip" id="breakTip" hidden>
+          <span class="tip-eye" aria-hidden="true">👁</span>
+          <span>Look at something <strong>20 feet</strong> (6&nbsp;m) away. Blink slowly.</span>
+        </div>
+
+        <div class="controls">
+          <button class="btn btn-ghost" id="resetBtn" type="button">Reset</button>
+          <button class="btn btn-primary" id="startBtn" type="button">Start</button>
+          <button class="btn btn-ghost" id="skipBtn" type="button">Skip</button>
+        </div>
+
+        <p class="rounds" id="roundsLabel">0 rounds today</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>20 min focus · 20 sec look away · 20 feet distance</p>
+    </footer>
+  </div>
+
+  <div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="false"></div>
+
+  <dialog class="sheet" id="settingsDialog" aria-labelledby="settingsTitle">
+    <form method="dialog" class="sheet-inner" id="settingsForm">
+      <header class="sheet-head">
+        <h2 id="settingsTitle">Settings</h2>
+        <button class="icon-btn icon-btn--bare" value="close" aria-label="Close settings" type="submit">✕</button>
+      </header>
+
+      <div class="sheet-body">
+        <section class="group">
+          <h3>Durations</h3>
+          <label class="field">
+            <span class="field-label">Focus length <output id="focusOut">20 min</output></span>
+            <input type="range" id="focusMin" name="focusMin" min="1" max="90" step="1" value="20" />
+          </label>
+          <label class="field">
+            <span class="field-label">Break length <output id="breakOut">20 sec</output></span>
+            <input type="range" id="breakSec" name="breakSec" min="5" max="120" step="5" value="20" />
+          </label>
+        </section>
+
+        <section class="group">
+          <h3>Alert me with</h3>
+          <div class="segmented" role="radiogroup" aria-label="Alert style">
+            <label><input type="radio" name="alertMode" value="both" checked /><span>Notify + sound</span></label>
+            <label><input type="radio" name="alertMode" value="notify" /><span>Notify only</span></label>
+            <label><input type="radio" name="alertMode" value="sound" /><span>Sound only</span></label>
+            <label><input type="radio" name="alertMode" value="none" /><span>Silent</span></label>
+          </div>
+          <p class="field-note" id="notifyStatus">Notifications are off until you allow them.</p>
+
+          <label class="field">
+            <span class="field-label">Sound</span>
+            <select id="soundKind" name="soundKind">
+              <option value="chime">Chime — soft two-tone</option>
+              <option value="bell">Bell — single warm strike</option>
+              <option value="beep">Beep — three short pulses</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Volume <output id="volumeOut">70%</output></span>
+            <input type="range" id="volume" name="volume" min="0" max="100" step="5" value="70" />
+          </label>
+
+          <button class="btn btn-small" id="testAlertBtn" type="button">Test alert</button>
+        </section>
+
+        <section class="group">
+          <h3>Behaviour</h3>
+          <label class="switch">
+            <span class="switch-text">
+              <strong>Auto-start next focus</strong>
+              <small>Begin the next round automatically after each break.</small>
+            </span>
+            <input type="checkbox" id="autoStart" name="autoStart" checked />
+            <span class="switch-ui" aria-hidden="true"></span>
+          </label>
+          <label class="switch">
+            <span class="switch-text">
+              <strong>Keep screen awake</strong>
+              <small>Prevents the display from sleeping while the timer runs (where supported).</small>
+            </span>
+            <input type="checkbox" id="keepAwake" name="keepAwake" checked />
+            <span class="switch-ui" aria-hidden="true"></span>
+          </label>
+        </section>
+
+        <section class="group group--danger">
+          <button class="btn btn-small btn-ghost" id="resetStatsBtn" type="button">Reset today's rounds</button>
+        </section>
+
+        <p class="version">20·20·20 · v1.0 · works offline</p>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
